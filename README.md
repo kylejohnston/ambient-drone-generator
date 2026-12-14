@@ -78,7 +78,7 @@ Each effect stage has an independent bypass toggle. Bypassed stages crossfade to
 The interface uses a hardware synthesizer / rack-mount aesthetic:
 
 - **Vertical faders** with numeric readouts replace horizontal sliders
-- **Panel layout**: effects top-right, two chord layers side-by-side, full-width sequencer bottom
+- **Panel layout**: header top-left, effects and chord layer 1 side-by-side, full-width sequencer bottom. Chord layer 2 is hidden by default and shown only when the URL preset loads a chord into it; hidden layers are muted
 - **Bypass toggles** styled as small illuminated dot indicators
 - **Responsive**: stacks to single column below 768px
 
