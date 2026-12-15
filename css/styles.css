@@ -416,6 +416,11 @@ section.has-content .layer-toggle {
   align-items: center;
 }
 
+/* Higher specificity than .panel--layer so the hidden attribute still hides it */
+.panel--layer[hidden] {
+  display: none;
+}
+
 /* Layer header width = 5 faders × 72px + 4 gaps × 16px */
 .panel--layer .layer-header {
   width: calc(5 * 72px + 4 * 16px);

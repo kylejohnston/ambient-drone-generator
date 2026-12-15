@@ -204,6 +204,9 @@ function applyPreset(preset) {
     }
   });
 
+  // Chord layer 2 is hidden unless the URL loads a chord into it
+  setLayerVisible(1, !!preset.l?.[1]?.ch);
+
   // Sequencer snap and notes
   if (preset.sq) {
     state.sequencer.snap = true;
@@ -712,6 +715,21 @@ function bindLayerVolumes() {
       scheduleUrlUpdate();
     });
   });
+}
+
+function isLayerHidden(index) {
+  return !!document.querySelector(`section[data-layer="${index}"]`)?.hidden;
+}
+
+/**
+ * Show or hide a chord layer. Hidden layers are muted; their chord and
+ * settings are kept, so showing again restores them.
+ */
+function setLayerVisible(index, visible) {
+  const el = document.querySelector(`section[data-layer="${index}"]`);
+  if (!el) return;
+  el.hidden = !visible;
+  updateLayerVolume(index, visible ? state.layers[index].volume : 0);
 }
 
 function updateLayerVolume(index, volume) {
@@ -1351,7 +1369,8 @@ async function startDrone() {
     layerFilters[index] = filter;
 
     // Create volume gain node for this layer
-    const volume = layer.volume / 100;
+    // Hidden layers are muted so audio matches what is shown
+    const volume = isLayerHidden(index) ? 0 : layer.volume / 100;
     layerGains[index] = createGain(volume);
 
     // Chain: source -> filter -> volume -> effects
